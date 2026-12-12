@@ -5509,3 +5509,88 @@ html.is-blueprint .ev-thread {
         height: 5.5rem;
     }
 }
+
+/* ==========================================================================
+   v23 Scroll-linked motion: pictures are uncovered like a drawing pulled
+   from a folder, drift a little in their frames, and cards rise in order.
+   Driven by the scroll position itself (no timers), so a fast scroll never
+   leaves a gap. Off for reduced motion and in browsers without support.
+   ========================================================================== */
+.ev-case-media > picture:first-child,
+.ev-work-link picture {
+    display: block;
+    overflow: hidden;
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        /* Uncover: the frame opens from the top edge down */
+        .ev-work-link picture,
+        .ev-case-media > picture:first-child,
+        .ev-video-btn,
+        .ev-also-card picture {
+            animation: ev-uncover linear both;
+            animation-timeline: view();
+            animation-range: entry 40px entry 420px;
+        }
+
+        /* Drift: the picture moves slower than the page inside its frame */
+        .ev-work-link img,
+        .ev-case-media > picture:first-child img {
+            animation: ev-drift linear both;
+            animation-timeline: view();
+            animation-range: cover;
+        }
+
+        /* The phone capture lands on the desktop one a beat later */
+        .ev-case-media.ev-device .ev-device-phone {
+            animation: ev-land linear both;
+            animation-timeline: view();
+            animation-range: entry 200px entry 520px;
+        }
+
+        /* Cards rise, the second column a step behind the first */
+        .ev-work-card,
+        .ev-also-grid > li,
+        .ev-video-grid > li {
+            animation: ev-rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0px entry 320px;
+        }
+
+        .ev-work-card:nth-child(even),
+        .ev-also-grid > li:nth-child(even),
+        .ev-video-grid > li:nth-child(3n + 2) {
+            animation-range: entry 60px entry 380px;
+        }
+
+        .ev-video-grid > li:nth-child(3n) {
+            animation-range: entry 120px entry 440px;
+        }
+
+        /* Hover scale would fight the drift: the frame border answers hover instead */
+        .ev-work-link:hover img {
+            transform: none;
+        }
+    }
+}
+
+@keyframes ev-uncover {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes ev-drift {
+    from { transform: scale(1.08) translateY(-3.5%); }
+    to { transform: scale(1.08) translateY(3.5%); }
+}
+
+@keyframes ev-land {
+    from { opacity: 0; transform: translateY(24%); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes ev-rise {
+    from { opacity: 0; transform: translateY(3rem); }
+    to { opacity: 1; transform: none; }
+}
