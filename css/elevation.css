@@ -4943,7 +4943,7 @@ html.is-blueprint .ev-thread {
     .ev-stack.is-ready .ev-stack-body {
         flex: 0 0 auto;
         box-sizing: border-box;
-        width: calc(100cqw - 4 * var(--tab) - 3 * var(--gap));
+        width: calc(100cqw - 2 * var(--tab) - var(--gap));
         display: flex;
         flex-direction: column;
         gap: 1.5rem;
@@ -5419,5 +5419,93 @@ html.is-blueprint .ev-thread {
 
     .nav-pill > .ev-tools .ev-tool-short {
         display: inline;
+    }
+}
+
+/* "Also built": the channel and the game, quieter than the two services */
+.ev-also {
+    margin-top: var(--head-gap);
+}
+
+.ev-also-label {
+    margin: 0 0 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ev-ink-3);
+}
+
+.ev-also-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.ev-also-card {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    height: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--ev-line-soft);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.3s ease;
+}
+
+.ev-also-card:hover,
+.ev-also-card:focus-visible {
+    border-color: var(--ev-gold);
+}
+
+.ev-also-card picture {
+    flex: 0 0 7.5rem;
+}
+
+.ev-also-card img {
+    display: block;
+    width: 7.5rem;
+    height: 7.5rem;
+    object-fit: cover;
+    object-position: center 30%;
+    border: 1px solid var(--ev-line);
+}
+
+.ev-also-card span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    color: var(--ev-ink-2);
+    line-height: 1.55;
+}
+
+.ev-also-card strong {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ev-ink);
+}
+
+.ev-also-card em {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--ev-ink);
+}
+
+@media (max-width: 767px) {
+    .ev-also-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ev-also-card picture {
+        flex-basis: 5.5rem;
+    }
+
+    .ev-also-card img {
+        width: 5.5rem;
+        height: 5.5rem;
     }
 }
