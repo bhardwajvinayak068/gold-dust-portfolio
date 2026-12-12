@@ -3,6 +3,9 @@
 (function () {
     'use strict';
 
+    // Bahasa Malaysia pages (lang="ms") get their own words
+    const ms = document.documentElement.lang.startsWith('ms');
+    const t = (en, bm) => (ms ? bm : en);
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function initMenu() {
@@ -133,12 +136,12 @@
             const message = field('message');
 
             if (!name || !email || !message) {
-                say('error', 'Please fill in your name, email and message.');
+                say('error', t('Please fill in your name, email and message.', 'Sila isi nama, e-mel dan mesej anda.'));
                 return;
             }
 
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending…';
+            submitBtn.textContent = t('Sending…', 'Menghantar…');
             say('', '');
 
             try {
@@ -165,11 +168,11 @@
                     receipt.setAttribute('tabindex', '-1');
                     receipt.focus();
                 }
-                submitBtn.textContent = 'Send enquiry';
+                submitBtn.textContent = t('Send enquiry', 'Hantar pertanyaan');
             } catch (err) {
                 console.error('[contact form]', err);
-                say('error', 'Your message did not send. Check your connection and try again, or message me on WhatsApp (+60 18-230 2045) or email bhardwajvinayak1947@gmail.com.');
-                submitBtn.textContent = 'Try again';
+                say('error', t('Your message did not send. Check your connection and try again, or message me on WhatsApp (+60 18-230 2045) or email bhardwajvinayak1947@gmail.com.', 'Mesej anda tidak dihantar. Semak sambungan anda dan cuba lagi, atau mesej saya di WhatsApp (+60 18-230 2045) atau e-mel bhardwajvinayak1947@gmail.com.'));
+                submitBtn.textContent = t('Try again', 'Cuba lagi');
             } finally {
                 submitBtn.disabled = false;
             }
@@ -200,11 +203,11 @@
                     'To: bhardwajvinayak1947@gmail.com'
                 ].join('\n');
                 navigator.clipboard.writeText(text).then(() => {
-                    copyBtn.textContent = 'Copied';
-                    say('success', 'Your message is copied. Paste it into an email or WhatsApp.');
-                    setTimeout(() => { copyBtn.textContent = 'Copy message'; }, 2500);
+                    copyBtn.textContent = t('Copied', 'Disalin');
+                    say('success', t('Your message is copied. Paste it into an email or WhatsApp.', 'Mesej anda telah disalin. Tampal ke dalam e-mel atau WhatsApp.'));
+                    setTimeout(() => { copyBtn.textContent = t('Copy message', 'Salin mesej'); }, 2500);
                 }).catch(() => {
-                    say('error', 'Your browser blocked copying. Select the text in the message box and copy it manually.');
+                    say('error', t('Your browser blocked copying. Select the text in the message box and copy it manually.', 'Pelayar anda menyekat salinan. Pilih teks dalam kotak mesej dan salin sendiri.'));
                 });
             });
         }
@@ -418,23 +421,23 @@
         const bar = document.createElement('div');
         bar.className = 'ev-tools';
         bar.setAttribute('role', 'toolbar');
-        bar.setAttribute('aria-label', 'Page tools');
+        bar.setAttribute('aria-label', t('Page tools', 'Alat halaman'));
 
         const bp = document.createElement('button');
         bp.type = 'button';
         bp.className = 'ev-tool';
         bp.setAttribute('aria-pressed', 'false');
-        bp.innerHTML = '<span class="ev-tool-long">See how it\'s built</span><span class="ev-tool-short">How it\'s built</span><kbd>B</kbd>';
+        bp.innerHTML = `<span class="ev-tool-long">${t('See how it\'s built', 'Lihat cara ia dibina')}</span><span class="ev-tool-short">${t('How it\'s built', 'Cara dibina')}</span><kbd>B</kbd>`;
 
         const snd = document.createElement('button');
         snd.type = 'button';
         snd.className = 'ev-tool';
         snd.setAttribute('aria-pressed', 'false');
-        snd.textContent = 'Sound';
+        snd.textContent = t('Sound', 'Bunyi');
 
         bar.append(bp, snd);
         // Docked, never floating over the text: beside the nav links on desktop, inside the menu panel below that
-        const wide = window.matchMedia('(min-width: 1024px)');
+        const wide = window.matchMedia('(min-width: 1280px)');
         const place = () => {
             const desk = wide.matches && document.querySelector('.ev-desk-nav');
             const menu = document.querySelector('.mobile-menu-footer');
@@ -458,8 +461,8 @@
             await loadBlueprint();
             const on = window.siteBlueprint.set(force === undefined ? !window.siteBlueprint.isOn() : force);
             bp.setAttribute('aria-pressed', String(on));
-            bp.querySelector('.ev-tool-long').textContent = on ? 'Close blueprint' : 'See how it\'s built';
-            bp.querySelector('.ev-tool-short').textContent = on ? 'Close' : 'How it\'s built';
+            bp.querySelector('.ev-tool-long').textContent = on ? t('Close blueprint', 'Tutup pelan') : t('See how it\'s built', 'Lihat cara ia dibina');
+            bp.querySelector('.ev-tool-short').textContent = on ? t('Close', 'Tutup') : t('How it\'s built', 'Cara dibina');
             sound.play('tick');
         }
         bp.addEventListener('click', () => toggleBlueprint().catch(() => {}));
@@ -494,7 +497,7 @@
         const cta = document.createElement('a');
         cta.className = 'ev-sticky-cta';
         cta.href = home ? '#contact' : '/#contact';
-        cta.textContent = 'Start a project';
+        cta.textContent = t('Start a project', 'Mulakan projek');
         document.body.appendChild(cta);
         const form = document.querySelector('#contact, .ev-sub-cta');
         let frame = 0;
@@ -527,7 +530,7 @@
     function initTitle() {
         const original = document.title;
         document.addEventListener('visibilitychange', () => {
-            document.title = document.hidden ? 'Still building… · Vinayak Bhardwaj' : original;
+            document.title = document.hidden ? t('Still building… · Vinayak Bhardwaj', 'Masih membina… · Vinayak Bhardwaj') : original;
         });
     }
 

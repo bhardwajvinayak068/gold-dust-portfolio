@@ -4,6 +4,9 @@
 (function () {
     'use strict';
 
+    // Bahasa Malaysia pages (lang="ms") get their own words
+    const ms = document.documentElement.lang.startsWith('ms');
+    const t = (en, bm) => (ms ? bm : en);
     const root = document.querySelector('[data-taneh]');
     if (!root) return;
 
@@ -173,13 +176,13 @@
             placeStone(stone);
             stones.push(stone);
         });
-        say('Your move: tap one of your white stones.');
+        say(t('Your move: tap one of your white stones.', 'Giliran anda: ketik salah satu buah putih anda.'));
         refresh();
     }
 
     function say(text) {
         statusEl.textContent = text;
-        scoreEl.textContent = `You captured ${taken[YOU]} · Bot captured ${taken[BOT]}`;
+        scoreEl.textContent = t(`You captured ${taken[YOU]} · Bot captured ${taken[BOT]}`, `Anda tangkap ${taken[YOU]} · Bot tangkap ${taken[BOT]}`);
     }
 
     function targets() {
@@ -200,14 +203,14 @@
             const i = Number(b.dataset.i);
             const row = Math.floor(i / 5) + 1;
             const col = (i % 5) + 1;
-            const owner = board[i] === YOU ? 'your stone' : board[i] === BOT ? 'bot stone' : 'empty';
+            const owner = board[i] === YOU ? t('your stone', 'buah anda') : board[i] === BOT ? t('bot stone', 'buah bot') : t('empty', 'kosong');
             const move = options.get(i);
             b.classList.toggle('is-target', Boolean(move));
             b.classList.toggle('is-capture', Boolean(move && move.captured.length));
             b.classList.toggle('is-selected', i === selected);
             b.disabled = busy || !(move || (board[i] === YOU && movable.has(i)));
-            let label = `Row ${row}, column ${col}, ${owner}`;
-            if (move) label += move.captured.length ? `, move here and capture ${move.captured.length}` : ', move here';
+            let label = t(`Row ${row}, column ${col}, ${owner}`, `Baris ${row}, lajur ${col}, ${owner}`);
+            if (move) label += move.captured.length ? t(`, move here and capture ${move.captured.length}`, `, gerak ke sini dan tangkap ${move.captured.length}`) : t(', move here', ', gerak ke sini');
             b.setAttribute('aria-label', label);
             b.setAttribute('aria-pressed', String(i === selected));
         });
@@ -221,7 +224,7 @@
             return;
         }
         selected = board[i] === YOU && selected !== i ? i : null;
-        say(selected === null ? 'Your move: tap one of your white stones.' : 'Now tap a highlighted point. Gold rings capture.');
+        say(selected === null ? t('Your move: tap one of your white stones.', 'Giliran anda: ketik salah satu buah putih anda.') : t('Now tap a highlighted point. Gold rings capture.', 'Sekarang ketik titik yang bersinar. Gelang emas bermaksud tangkapan.'));
         refresh();
     }
 
@@ -254,20 +257,20 @@
 
         const next = other(player);
         if (!board.includes(next) || !movesFor(board, next).length) {
-            finish(player === YOU ? 'You win. The bot has no moves left.' : 'The bot wins this one. Try again?');
+            finish(player === YOU ? t('You win. The bot has no moves left.', 'Anda menang. Bot tiada langkah lagi.') : t('The bot wins this one. Try again?', 'Bot menang kali ini. Cuba lagi?'));
             return;
         }
         if (halfMoves >= DRAW_HALF_MOVES) {
-            finish('Draw: thirty moves without a capture.');
+            finish(t('Draw: thirty moves without a capture.', 'Seri: tiga puluh langkah tanpa tangkapan.'));
             return;
         }
         if (next === BOT) {
-            say('The bot is thinking…');
+            say(t('The bot is thinking…', 'Bot sedang berfikir…'));
             await wait(380);
             play(botMove(board), BOT);
         } else {
             busy = false;
-            say(move.captured.length ? `The bot captured ${move.captured.length}. Your move.` : 'Your move.');
+            say(move.captured.length ? t(`The bot captured ${move.captured.length}. Your move.`, `Bot tangkap ${move.captured.length}. Giliran anda.`) : t('Your move.', 'Giliran anda.'));
             refresh();
         }
     }

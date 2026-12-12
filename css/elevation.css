@@ -4699,14 +4699,14 @@ html.is-blueprint .ev-thread {
 }
 
 /* ==========================================================================
-   v18 Desktop navigation: the links are on screen from 1024px up;
+   v18 Desktop navigation: the links are on screen from 1280px up;
    the menu button stays for phones and tablets
    ========================================================================== */
 .ev-desk-nav {
     display: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
     .ev-desk-nav {
         display: flex;
         align-items: center;
@@ -5388,5 +5388,36 @@ html.is-blueprint .ev-thread {
 @media (prefers-reduced-motion: reduce) {
     .site-header {
         transition: none;
+    }
+}
+
+/* Language switch: one short code beside the nav links, and in the phone menu */
+.ev-desk-nav .ev-lang {
+    border: 1px solid var(--ev-line);
+    margin-left: 0.25rem;
+}
+
+.mobile-menu-footer .ev-lang {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--ev-line);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--ev-ink);
+    text-decoration: none;
+    align-self: flex-start;
+}
+
+/* Between 1280 and 1440 the header tools use their short labels, so nothing meets the page title */
+@media (min-width: 1280px) and (max-width: 1439px) {
+    .nav-pill > .ev-tools .ev-tool-long {
+        display: none;
+    }
+
+    .nav-pill > .ev-tools .ev-tool-short {
+        display: inline;
     }
 }
