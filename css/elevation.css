@@ -5240,3 +5240,153 @@ html.is-blueprint .ev-thread {
 .ev-case > .ev-quote {
     grid-column: 1 / -1;
 }
+
+/* ==========================================================================
+   v22 First screen says what I do; selected work comes straight after
+   ========================================================================== */
+.ev-stage-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.ev-stage-btns {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.ev-stage-what {
+    margin: 0;
+    font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+    color: var(--ev-ink);
+    text-align: center;
+    text-shadow: 0 1px 16px rgba(7, 7, 9, 0.9);
+}
+
+.ev-stage:not(.ev-stage-sub) .ev-stage-front {
+    bottom: 20%;
+}
+
+@media (max-width: 767px) {
+    .ev-stage-btns {
+        width: 100%;
+    }
+
+    .ev-stage:not(.ev-stage-sub) .ev-stage-front {
+        bottom: 24%;
+    }
+}
+
+.ev-intro > .container > .ev-intro-lede {
+    max-width: 62rem;
+}
+
+.ev-selected {
+    border-top: 1px solid var(--ev-line-soft);
+}
+
+.ev-work-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.ev-work-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 0.75rem 0.75rem 1.25rem;
+    border: 1px solid var(--ev-line-soft);
+    background: var(--bg-void);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.3s ease;
+}
+
+.ev-work-link:hover,
+.ev-work-link:focus-visible {
+    border-color: var(--ev-gold);
+}
+
+.ev-work-link picture {
+    display: block;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--ev-line);
+}
+
+.ev-work-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.7s var(--ev-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .ev-work-link:hover img {
+        transform: scale(1.02);
+    }
+}
+
+.ev-work-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--ev-gold);
+}
+
+.ev-work-link h3 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ev-ink);
+}
+
+.ev-work-link p {
+    margin: 0;
+    color: var(--ev-ink-2);
+    line-height: 1.6;
+}
+
+.ev-work-more {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-weight: 600;
+    color: var(--ev-ink);
+}
+
+.ev-selected-all {
+    display: inline-block;
+    margin-top: var(--head-gap);
+}
+
+@media (max-width: 767px) {
+    .ev-work-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* The header steps out of the way while you read, and comes back when you scroll up */
+.site-header {
+    transition: transform 0.35s var(--ev-ease), opacity 0.25s ease;
+}
+
+.site-header.is-tucked:not(:focus-within) {
+    transform: translateY(calc(-100% - 2rem));
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header {
+        transition: none;
+    }
+}

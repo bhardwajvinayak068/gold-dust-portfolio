@@ -333,6 +333,25 @@
         window.addEventListener('afterprint', () => stack.classList.add('is-ready'));
     }
 
+    // Header tucks away while scrolling down, returns on any scroll up or near the top
+    function initHeaderTuck() {
+        const header = document.querySelector('.site-header');
+        if (!header) return;
+        let last = window.scrollY;
+        let ticking = false;
+        const update = () => {
+            const y = window.scrollY;
+            const menuOpen = document.body.classList.contains('menu-open') || document.querySelector('.mobile-menu-overlay.is-open, .mobile-menu-overlay.active');
+            if (y < 160 || y < last - 4 || menuOpen) header.classList.remove('is-tucked');
+            else if (y > last + 4) header.classList.add('is-tucked');
+            last = y;
+            ticking = false;
+        };
+        window.addEventListener('scroll', () => {
+            if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        }, { passive: true });
+    }
+
     // A gold thread down the left edge, drawn as far as you have scrolled (CSS scroll timeline)
     function initThread() {
         if (!document.querySelector('main')) return;
@@ -523,7 +542,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         // Each module is independent: a page without a module's markup must not stop the rest.
-        [initSmoothScroll, initMenu, initShortcuts, initClock, initContactForm, initCopyLinks, initSheets, initNotFound, initBuild, initStack, initThread, initTools, initTitle, initStickyCta, initAnalytics].forEach((init) => {
+        [initSmoothScroll, initMenu, initShortcuts, initClock, initContactForm, initCopyLinks, initSheets, initNotFound, initBuild, initStack, initHeaderTuck, initThread, initTools, initTitle, initStickyCta, initAnalytics].forEach((init) => {
             try { init(); } catch (err) { console.warn(`[init] ${init.name} skipped:`, err); }
         });
     });
