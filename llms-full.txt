@@ -17,7 +17,7 @@ He takes a manual process, such as lead intake, reporting or document checks, wr
 Vinayak Tech (https://www.youtube.com/@Vinayak_ai_tech) takes one claim about AI or money per episode, follows the documents and numbers behind it, and explains it in plain language. Research, scripts, motion graphics and sound are made in-house.
 
 ### Games and apps
-12 Taneh is his own mobile game: the traditional South Asian board game also known as Bara Tehni and Alquerque, rebuilt for Android with four AI opponents, an interactive tutorial, daily puzzles and offline play. Built with TypeScript, React and Capacitor. In testing, coming to Google Play.
+12 Taneh is his own mobile game: the traditional South Asian board game also known as Bara Tehni and Alquerque, rebuilt for Android with four AI opponents, an interactive tutorial, daily puzzles and offline play. Built with TypeScript, React and Capacitor. Submitted to Google Play, awaiting approval.
 
 ## 2. The build loop
 
@@ -40,10 +40,18 @@ Article: https://www.vinayakbhardwaj.com/how-i-check-ai-output
 - Built: weighted role scorecards out of ten; a safety gate capping the score at 4 when safety compliance falls below the threshold; a private profile form that scores staff automatically; an owner overview by team. React, TypeScript, Postgres, automated tests on the scoring rules.
 - Result: in use by the company's staff; submissions go straight into a database.
 
+### Wan Private Nursing (Client project, 2026)
+- Built: logo, colours and a four-page website for a home care business in Seri Kambangan and Serdang. https://wanprivatenursing.com/
+- Result: live; the client wrote that the quality of the website is excellent.
+
+### SlipSort (Studio product, 2026)
+- Built: expense reports from Malaysian payment receipts, exported to Excel, PDF or CSV. Next.js, Supabase, Postgres.
+- Result: live at https://slipsort.app/
+
 ### Virin Digital (Founder, January 2024–present)
 - Problem: small service businesses lose enquiries to slow sites and manual intake.
 - Built: hand-built websites, and AI agent pipelines for research, content and enquiry triage, each with a checking step and a cost cap.
-- Result: the studio's own site is live. Client case studies will be published as clients approve them.
+- Result: virindigital.com is live in English and Bahasa Malaysia, with eight services priced in ringgit. Client work includes Wan Private Nursing and the staff evaluation platform.
 
 ### Vinayak Tech (Researcher and producer, 2024–present)
 - Problem: stories about AI datacenters, power bills and pricing algorithms are usually told with opinions rather than documents.
@@ -53,7 +61,7 @@ Article: https://www.vinayakbhardwaj.com/how-i-check-ai-output
 ### 12 Taneh (Developer, 2026)
 - Problem: apps for this traditional game are dated, flat and crowded with ads, with little help for anyone learning the rules.
 - Built: a rules engine for the 25-point board including chained and mandatory captures, four AI opponents from beginner to master, an interactive tutorial, daily puzzles and offline play.
-- Result: Android build in testing with automated checks on the rules, the AI and saved games; being prepared for Google Play.
+- Result: Android build submitted to Google Play, awaiting approval; automated checks cover the rules, the AI and saved games.
 
 ### vinayakbhardwaj.com (Designer and developer, 2026)
 - Built: a dark editorial design system, a scroll-driven build loop, page transitions without a framework, and structured data for search engines and AI assistants.

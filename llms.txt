@@ -21,14 +21,16 @@
 ## Projects
 
 - Staff evaluation platform (client project, 2026): role-based scorecards with a safety gate, a private staff profile form that scores people automatically, and an owner overview; built for a Kuala Lumpur façade-maintenance and hospitality group and in use by its staff. React, TypeScript, Postgres.
+- Wan Private Nursing (client project, 2026): brand and website for a home care business. https://wanprivatenursing.com/
+- SlipSort (studio product): expense reports from Malaysian payment receipts. https://slipsort.app/
 - Virin Digital: his studio, founded January 2024. Website: https://www.virindigital.com/
 - Vinayak Tech: YouTube channel with six long-form episodes since September 2026. https://www.youtube.com/@Vinayak_ai_tech
-- 12 Taneh (also Bara Tehni, Alquerque Royale): traditional South Asian strategy board game rebuilt for Android with four AI opponents, daily puzzles and offline play. In testing, coming to Google Play.
+- 12 Taneh (also Bara Tehni, Alquerque Royale): traditional South Asian strategy board game rebuilt for Android with four AI opponents, daily puzzles and offline play. Submitted to Google Play, awaiting approval.
 - vinayakbhardwaj.com: hand-built, scoring 99–100 in Google Lighthouse on every page.
 
 ## Facts
 
-- Base: Kuala Lumpur, Malaysia, since September 2018.
+- Base: Kuala Lumpur, Malaysia, since September 2018. Virin Digital founded January 2024.
 - Background: eight years in mechanical engineering and QA/QC; B.Tech in Mechanical Engineering, Sharda University.
 - Languages: English, Bahasa Melayu, Hindi, Punjabi.
 

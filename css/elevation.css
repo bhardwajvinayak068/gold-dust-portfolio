@@ -5208,3 +5208,35 @@ html.is-blueprint .ev-thread {
 .ev-faq .ev-faq-list {
     max-width: none;
 }
+
+/* A client's own words, set on the column grid with a gold rule */
+.ev-quote {
+    margin: var(--head-gap) 0 0;
+    padding: 0 0 0 1.5rem;
+    border-left: 2px solid var(--ev-gold);
+    max-width: 52rem;
+}
+
+.ev-quote blockquote {
+    margin: 0;
+}
+
+.ev-quote blockquote p {
+    margin: 0;
+    color: var(--ev-ink);
+    font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+.ev-quote figcaption {
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ev-ink-3);
+}
+
+/* Inside a case study the quote takes the full grid, not one column */
+.ev-case > .ev-quote {
+    grid-column: 1 / -1;
+}
