@@ -62,7 +62,7 @@ def plain(s):
 
 
 def ms_url(path):
-    return "/ms/" if path == "/" else "/ms" + path
+    return "/ms" if path == "/" else "/ms" + path
 
 
 def hreflang_block(path):
@@ -166,7 +166,7 @@ def build(name, path):
     s = s.replace('<meta property="og:locale" content="en_MY">', '<meta property="og:locale" content="ms_MY">')
     for en_path in PAGES.values():
         if en_path == "/":
-            s = re.sub(r'href="/(#[^"]*)?"', lambda m: f'href="/ms/{m.group(1) or ""}"', s)
+            s = re.sub(r'href="/(#[^"]*)?"', lambda m: f'href="/ms{m.group(1) or ""}"', s)
         else:
             s = re.sub(rf'href="{re.escape(en_path)}(#[^"]*)?"', lambda m, p=en_path: f'href="/ms{p}{m.group(1) or ""}"', s)
     s = re.sub(r'(\b(?:src|href|srcset|imagesrcset)=")((?:assets|css|js)/)', r"\1/\2", s)
